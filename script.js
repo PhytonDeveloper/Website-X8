@@ -1,3 +1,16 @@
+// =====================================================
+// JADWAL PELAJARAN (tambah/ganti nama di dalam tanda kutip)
+// =====================================================
+const jadwal = {
+    Senin:  ["PKN", "Fikih", "B. Indonesia", "Al-Qur'an Hadist"],
+    Selasa: ["Penjas", "SKI", "Akidah Akhlak", "Matematika", "Informatika"],
+    Rabu:   ["Sosial", "B. Arab", "Biologi", "Sejarah", "Geografi"],
+    Kamis:  ["Akidah Akhlak", "Seni Budaya", "Mulok (Kaligrafi)", "Matematika", "B. Inggris"],
+    Jumat:  ["SKI", "Kimia", "Fikih"],
+    Sabtu:  ["Ekonomi", "Koding & Kecerdasan Artifisial", "Fisika"]
+};
+
+
 // ===== DATA SISWA (nama | asal sekolah), urut sesuai nomor absen =====
 const siswa = `Abdul mujib|MTsN 1 Langkat
 Abdul raziq|MTs.s Al Hidayah
@@ -86,25 +99,42 @@ $("searchAbsen").addEventListener("input", function () {
 });
 
 
-// ===== JADWAL (ganti "Mapel" dengan nama pelajaran) =====
-const mapel = n => Array.from({ length: n }, (_, i) => "Mapel " + (i + 1));
-const jadwal = {
-    Senin: ["PKN", ...mapel(10).slice(1)],
-    Selasa: mapel(10),
-    Rabu: mapel(10),
-    Kamis: mapel(10),
-    Jumat: mapel(6),
-    Sabtu: [...mapel(6), "Ekstrakurikuler", "Kelas keterampilan", "Kelas keterampilan", "Kelas keterampilan"]
-};
+// ===== TAMPILAN JADWAL (tombol hari + kartu) =====
+document.head.insertAdjacentHTML("beforeend", `<style>
+.table-wrapper { max-width: 600px; overflow: visible; background: transparent; }
+.hari-menu { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 20px; }
+.hari-menu button { padding: 11px 0; color: #fff; background: #0F2D52; border: 1px solid #1D4E89; border-radius: 10px; font-weight: 700; cursor: pointer; transition: .2s; }
+.hari-menu button.aktif { background: #3B82F6; box-shadow: 0 8px 18px rgba(0,0,0,.45); }
+.mapel-list { display: grid; gap: 10px; }
+.mapel-card { display: flex; align-items: center; gap: 13px; padding: 10px 12px; color: #F2F3F0; background: #0F2246; border: 1px solid #1D4E89; border-radius: 12px; box-shadow: 0 10px 18px rgba(0,0,0,.4); }
+.mapel-card b { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; color: #06122A; background: #7DD3FC; border-radius: 9px; }
+@media (max-width: 600px) {
+    .hari-menu { grid-template-columns: repeat(3, 1fr); }
+}
+</style>`);
 
-$("jadwal").innerHTML =
-    "<thead><tr><th>Hari</th>" +
-    mapel(10).map((_, i) => `<th>Jam ${i + 1}</th>`).join("") +
-    "</tr></thead><tbody>" +
-    Object.entries(jadwal).map(([hari, isi]) =>
-        `<tr><td>${hari}</td>${Array.from({ length: 10 }, (_, i) => `<td>${isi[i] || ""}</td>`).join("")}</tr>`
-    ).join("") +
-    "</tbody>";
+const wadah = document.querySelector("#mapel .table-wrapper");
+wadah.innerHTML = '<div class="hari-menu"></div><div class="mapel-list"></div>';
+const menuHari = wadah.firstChild;
+const listMapel = wadah.lastChild;
+
+function pilihHari(hari) {
+    [...menuHari.children].forEach(t => t.classList.toggle("aktif", t.textContent === hari));
+    listMapel.innerHTML = jadwal[hari]
+        .map((mapel, i) => `<div class="mapel-card"><b>${i + 1}</b><span>${mapel}</span></div>`)
+        .join("");
+}
+
+Object.keys(jadwal).forEach(hari => {
+    const tombolHari = document.createElement("button");
+    tombolHari.type = "button";
+    tombolHari.textContent = hari;
+    tombolHari.onclick = () => pilihHari(hari);
+    menuHari.appendChild(tombolHari);
+});
+
+// Hari ini terbuka otomatis (Minggu menampilkan Senin)
+pilihHari(Object.keys(jadwal)[new Date().getDay() - 1] || "Senin");
 
 
 // ===== CATUR =====
