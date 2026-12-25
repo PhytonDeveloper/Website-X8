@@ -1,7 +1,7 @@
 // ============================================
 // JAVASCRIPT WEBSITE KELAS X-8
 // NAVBAR + ABSENSI + CATUR + MUSIK + SLIDESHOW
-// + ANIMASI SCROLL
+// + SCROLL REVEAL
 // ============================================
 
 
@@ -10,8 +10,7 @@
 // ============================================
 
 window.toggleMenu = function () {
-    const navLinks =
-        document.getElementById("navLinks");
+    const navLinks = document.getElementById("navLinks");
 
     if (navLinks) {
         navLinks.classList.toggle("active");
@@ -19,8 +18,7 @@ window.toggleMenu = function () {
 };
 
 function aktifkanNavbar() {
-    const navLinks =
-        document.getElementById("navLinks");
+    const navLinks = document.getElementById("navLinks");
 
     if (!navLinks) return;
 
@@ -30,16 +28,10 @@ function aktifkanNavbar() {
         });
     });
 
-    const menuToggle =
-        document.getElementById("menuToggle");
+    const menuToggle = document.getElementById("menuToggle");
 
-    if (menuToggle &&
-        !menuToggle.hasAttribute("onclick")) {
-
-        menuToggle.addEventListener(
-            "click",
-            window.toggleMenu
-        );
+    if (menuToggle && !menuToggle.hasAttribute("onclick")) {
+        menuToggle.addEventListener("click", window.toggleMenu);
     }
 }
 
@@ -83,28 +75,23 @@ const daftarNamaTambahan = [
 // ============================================
 
 function buatDaftarAbsen() {
-    const daftarAbsen =
-        document.getElementById("daftarAbsen");
+    const daftarAbsen = document.getElementById("daftarAbsen");
 
     if (!daftarAbsen) return;
 
     const nomorSudahAda = new Set();
 
-    daftarAbsen.querySelectorAll(".absen-card")
-        .forEach(card => {
+    daftarAbsen.querySelectorAll(".absen-card").forEach(card => {
+        const nomor = card.querySelector(".nomor");
 
-            const nomor =
-                card.querySelector(".nomor");
-
-            if (nomor) {
-                nomorSudahAda.add(
-                    parseInt(nomor.textContent.trim(), 10)
-                );
-            }
-        });
+        if (nomor) {
+            nomorSudahAda.add(
+                parseInt(nomor.textContent.trim(), 10)
+            );
+        }
+    });
 
     daftarNamaTambahan.forEach(siswa => {
-
         if (nomorSudahAda.has(siswa.nomor)) return;
 
         const card = document.createElement("div");
@@ -112,8 +99,7 @@ function buatDaftarAbsen() {
 
         const nomor = document.createElement("span");
         nomor.className = "nomor";
-        nomor.textContent =
-            String(siswa.nomor).padStart(2, "0");
+        nomor.textContent = String(siswa.nomor).padStart(2, "0");
 
         const nama = document.createElement("span");
         nama.className = "nama";
@@ -128,12 +114,10 @@ function buatDaftarAbsen() {
         sekolah.textContent = siswa.sekolah;
 
         card.append(nomor, nama, arrow, sekolah);
-
         daftarAbsen.appendChild(card);
     });
 
-    const info =
-        document.querySelector(".absensi-info");
+    const info = document.querySelector(".absensi-info");
 
     if (info) {
         info.textContent =
@@ -149,24 +133,18 @@ function buatDaftarAbsen() {
 // ============================================
 
 function aktifkanPencarian() {
-    const searchInput =
-        document.getElementById("searchAbsen");
-
-    const daftarAbsen =
-        document.getElementById("daftarAbsen");
+    const searchInput = document.getElementById("searchAbsen");
+    const daftarAbsen = document.getElementById("daftarAbsen");
 
     if (!searchInput || !daftarAbsen) return;
 
     searchInput.addEventListener("input", function () {
-
-        const kataKunci =
-            this.value.toLowerCase().trim();
+        const kataKunci = this.value.toLowerCase().trim();
 
         const semuaCard =
             daftarAbsen.querySelectorAll(".absen-card");
 
         semuaCard.forEach(card => {
-
             const nama =
                 card.querySelector(".nama")
                     ?.textContent.toLowerCase() || "";
@@ -192,8 +170,7 @@ function aktifkanPencarian() {
 // ============================================
 
 function tutupDetailSiswa() {
-    const detail =
-        document.querySelector(".detail-siswa");
+    const detail = document.querySelector(".detail-siswa");
 
     if (detail) {
         detail.remove();
@@ -201,24 +178,21 @@ function tutupDetailSiswa() {
 }
 
 function tampilkanDetailSiswa(card) {
-    const wrapper =
-        document.querySelector(".absensi-wrapper");
+    const wrapper = document.querySelector(".absensi-wrapper");
 
     if (!wrapper) return;
 
     tutupDetailSiswa();
 
     const nomor =
-        card.querySelector(".nomor")
-            ?.textContent.trim() || "-";
+        card.querySelector(".nomor")?.textContent.trim() || "-";
 
     const nama =
-        card.querySelector(".nama")
-            ?.textContent.trim() || "Nama siswa";
+        card.querySelector(".nama")?.textContent.trim() || "Nama siswa";
 
     const sekolah =
-        card.querySelector(".asal-sekolah")
-            ?.textContent.trim() || "Belum diisi";
+        card.querySelector(".asal-sekolah")?.textContent.trim() ||
+        "Belum diisi";
 
     const detail = document.createElement("div");
     detail.className = "detail-siswa";
@@ -244,7 +218,7 @@ function tampilkanDetailSiswa(card) {
                 <p>Nama lengkap</p>
                 <h4 class="detail-nama"></h4>
 
-                <p>Alumni :</p>
+                <p>Asal sekolah</p>
                 <h4 class="detail-sekolah"></h4>
 
                 <span class="status-siswa">
@@ -254,17 +228,14 @@ function tampilkanDetailSiswa(card) {
         </div>
     `;
 
-    detail.querySelector(".detail-nomor").textContent =
-        nomor;
+    detail.querySelector(".detail-nomor").textContent = nomor;
+    detail.querySelector(".detail-nama").textContent = nama;
+    detail.querySelector(".detail-sekolah").textContent = sekolah;
 
-    detail.querySelector(".detail-nama").textContent =
-        nama;
-
-    detail.querySelector(".detail-sekolah").textContent =
-        sekolah;
-
-    detail.querySelector(".tutup-detail")
-        .addEventListener("click", tutupDetailSiswa);
+    detail.querySelector(".tutup-detail").addEventListener(
+        "click",
+        tutupDetailSiswa
+    );
 
     wrapper.appendChild(detail);
 
@@ -280,8 +251,7 @@ function tampilkanDetailSiswa(card) {
 // ============================================
 
 function aktifkanKlikAbsen() {
-    const daftarAbsen =
-        document.getElementById("daftarAbsen");
+    const daftarAbsen = document.getElementById("daftarAbsen");
 
     if (!daftarAbsen) return;
 
@@ -292,9 +262,7 @@ function aktifkanKlikAbsen() {
     daftarAbsen.dataset.listenerAktif = "true";
 
     daftarAbsen.addEventListener("click", function (event) {
-
-        const card =
-            event.target.closest(".absen-card");
+        const card = event.target.closest(".absen-card");
 
         if (!card || !daftarAbsen.contains(card)) return;
 
@@ -311,8 +279,7 @@ function perbaruiTahun() {
     const tahun = document.getElementById("tahun");
 
     if (tahun) {
-        tahun.textContent =
-            new Date().getFullYear();
+        tahun.textContent = new Date().getFullYear();
     }
 }
 
@@ -334,7 +301,6 @@ const simbolBidak = {
         n: "♘",
         p: "♙"
     },
-
     b: {
         k: "♚",
         q: "♛",
@@ -349,14 +315,12 @@ const simbolBidak = {
 // MEMULAI PERMAINAN
 
 function mulaiCatur() {
-    const papan =
-        document.getElementById("chessBoard");
+    const papan = document.getElementById("chessBoard");
 
     if (!papan) return;
 
     if (typeof Chess === "undefined") {
-        const status =
-            document.getElementById("chessStatus");
+        const status = document.getElementById("chessStatus");
 
         if (status) {
             status.textContent =
@@ -367,7 +331,6 @@ function mulaiCatur() {
     }
 
     gameCatur = new Chess();
-
     kotakTerpilih = null;
     langkahTersedia = [];
 
@@ -379,8 +342,7 @@ function mulaiCatur() {
 // MENGGAMBAR PAPAN CATUR
 
 function gambarPapan() {
-    const papan =
-        document.getElementById("chessBoard");
+    const papan = document.getElementById("chessBoard");
 
     if (!papan || !gameCatur) return;
 
@@ -389,17 +351,12 @@ function gambarPapan() {
     const posisi = gameCatur.board();
 
     for (let baris = 0; baris < 8; baris++) {
-
         for (let kolom = 0; kolom < 8; kolom++) {
-
-            const file =
-                String.fromCharCode(97 + kolom);
-
+            const file = String.fromCharCode(97 + kolom);
             const rank = 8 - baris;
             const namaKotak = file + rank;
 
-            const kotak =
-                document.createElement("button");
+            const kotak = document.createElement("button");
 
             kotak.type = "button";
             kotak.className = "chess-square";
@@ -414,7 +371,6 @@ function gambarPapan() {
             const bidak = posisi[baris][kolom];
 
             if (bidak) {
-
                 kotak.textContent =
                     simbolBidak[bidak.color][bidak.type];
 
@@ -429,20 +385,14 @@ function gambarPapan() {
                 kotak.classList.add("selected");
             }
 
-            const langkah =
-                langkahTersedia.find(
-                    item => item.to === namaKotak
-                );
+            const langkah = langkahTersedia.find(
+                item => item.to === namaKotak
+            );
 
             if (langkah) {
+                const tanda = document.createElement("span");
 
-                const tanda =
-                    document.createElement("span");
-
-                if (
-                    langkah.captured ||
-                    langkah.flags.includes("e")
-                ) {
+                if (langkah.captured || langkah.flags.includes("e")) {
                     tanda.className = "move-capture";
                 } else {
                     tanda.className = "move-dot";
@@ -465,7 +415,6 @@ function klikKotakCatur(namaKotak) {
     const bidak = gameCatur.get(namaKotak);
 
     if (!kotakTerpilih) {
-
         if (!bidak || bidak.color !== gameCatur.turn()) {
             return;
         }
@@ -479,30 +428,24 @@ function klikKotakCatur(namaKotak) {
         return;
     }
 
-    const langkahSah =
-        langkahTersedia.some(
-            langkah => langkah.to === namaKotak
-        );
+    const langkahSah = langkahTersedia.some(
+        langkah => langkah.to === namaKotak
+    );
 
     if (!langkahSah) {
-
         kotakTerpilih = null;
         langkahTersedia = [];
-
         gambarPapan();
         return;
     }
 
     try {
-
         gameCatur.move({
             from: kotakTerpilih,
             to: namaKotak,
             promotion: "q"
         });
-
     } catch (error) {
-
         console.error("Langkah catur gagal:", error);
     }
 
@@ -531,8 +474,7 @@ function pilihBidakCatur(namaKotak) {
 // KLIK PAPAN CATUR
 
 function aktifkanKlikPapan() {
-    const papan =
-        document.getElementById("chessBoard");
+    const papan = document.getElementById("chessBoard");
 
     if (!papan) return;
 
@@ -543,9 +485,7 @@ function aktifkanKlikPapan() {
     papan.dataset.listenerAktif = "true";
 
     papan.addEventListener("click", function (event) {
-
-        const kotak =
-            event.target.closest(".chess-square");
+        const kotak = event.target.closest(".chess-square");
 
         if (!kotak || !papan.contains(kotak)) return;
 
@@ -557,31 +497,22 @@ function aktifkanKlikPapan() {
 // STATUS PERMAINAN
 
 function perbaruiStatusCatur() {
-    const status =
-        document.getElementById("chessStatus");
+    const status = document.getElementById("chessStatus");
 
     if (!status || !gameCatur) return;
 
     if (gameCatur.in_checkmate()) {
-
         status.textContent =
             "Skakmat! " +
             (gameCatur.turn() === "w" ? "Hitam" : "Putih") +
             " menang!";
-
     } else if (gameCatur.in_draw()) {
-
-        status.textContent =
-            "Permainan berakhir seri!";
-
+        status.textContent = "Permainan berakhir seri!";
     } else if (gameCatur.in_check()) {
-
         status.textContent =
             (gameCatur.turn() === "w" ? "Putih" : "Hitam") +
             " sedang skak!";
-
     } else {
-
         status.textContent =
             "Giliran " +
             (gameCatur.turn() === "w" ? "Putih" : "Hitam");
@@ -592,14 +523,12 @@ function perbaruiStatusCatur() {
 // MENGULANG PERMAINAN
 
 window.resetCatur = function () {
-
     if (!gameCatur) {
         mulaiCatur();
         return;
     }
 
     gameCatur.reset();
-
     kotakTerpilih = null;
     langkahTersedia = [];
 
@@ -612,53 +541,85 @@ window.resetCatur = function () {
 // 9. MUSIK WEBSITE
 // ============================================
 
-window.toggleMusik = function () {
-    const musik =
-        document.getElementById("musikWebsite");
+const musik = document.getElementById("musikWebsite");
+const ikonMusik = document.getElementById("ikonMusik");
+const tombolMusik = document.getElementById("tombolMusik");
 
-    const ikon =
-        document.getElementById("ikonMusik");
 
-    const tombol =
-        document.getElementById("tombolMusik");
+// MEMPERBARUI IKON SESUAI KONDISI MUSIK
 
-    if (!musik || !ikon || !tombol) {
-        console.error("Elemen musik tidak ditemukan!");
-        return;
-    }
+function perbaruiIkonMusik() {
+    if (!musik || !ikonMusik || !tombolMusik) return;
 
     if (musik.paused) {
+        ikonMusik.textContent = "🔇";
 
-        musik.play()
-            .then(() => {
-
-                ikon.textContent = "🔊";
-
-                tombol.setAttribute(
-                    "aria-label",
-                    "Matikan musik"
-                );
-            })
-            .catch(error => {
-
-                console.error("Musik gagal diputar:", error);
-
-                alert(
-                    "Musik gagal diputar. Periksa file lagu.mpeg!"
-                );
-            });
-
-    } else {
-
-        musik.pause();
-        ikon.textContent = "🔇";
-
-        tombol.setAttribute(
+        tombolMusik.setAttribute(
             "aria-label",
             "Nyalakan musik"
         );
+    } else {
+        ikonMusik.textContent = "🔊";
+
+        tombolMusik.setAttribute(
+            "aria-label",
+            "Matikan musik"
+        );
+    }
+}
+
+
+// MENCOBA AUTOPLAY
+
+function cobaAutoplayMusik() {
+    if (!musik) return;
+
+    musik.volume = 0.5;
+
+    musik.play()
+        .then(() => {
+            perbaruiIkonMusik();
+            console.log("Musik website berhasil diputar!");
+        })
+        .catch(error => {
+            perbaruiIkonMusik();
+
+            console.log(
+                "Autoplay diblokir browser. Gunakan ikon musik.",
+                error
+            );
+        });
+}
+
+
+// TOMBOL ON / OFF MUSIK
+
+window.toggleMusik = function () {
+    if (!musik) return;
+
+    if (musik.paused) {
+        musik.play()
+            .then(() => {
+                perbaruiIkonMusik();
+            })
+            .catch(error => {
+                console.error("Musik gagal diputar:", error);
+                perbaruiIkonMusik();
+            });
+    } else {
+        musik.pause();
+        perbaruiIkonMusik();
     }
 };
+
+
+// MENJAGA IKON TETAP SESUAI KONDISI AUDIO
+
+if (musik) {
+    musik.addEventListener("play", perbaruiIkonMusik);
+    musik.addEventListener("pause", perbaruiIkonMusik);
+    musik.addEventListener("ended", perbaruiIkonMusik);
+}
 
 
 // ============================================
@@ -688,7 +649,6 @@ let indeksFoto = [0, 0, 0, 0];
 // ============================================
 
 const pengaturanFoto = {
-
     "foto (1).jpg":  { posisi: "center 70%", zoom: 1 },
     "foto (2).jpg":  { posisi: "center 70%", zoom: 1 },
     "foto (3).jpg":  { posisi: "center 70%", zoom: 1 },
@@ -726,14 +686,11 @@ function aturTampilanFoto(gambar, sumber) {
     if (!gambar || !sumber) return;
 
     const namaFile = sumber.split("/").pop();
-
-    const pengaturan =
-        pengaturanFoto[namaFile] || {};
+    const pengaturan = pengaturanFoto[namaFile] || {};
 
     gambar.style.width = "100%";
     gambar.style.height = "100%";
     gambar.style.display = "block";
-
     gambar.style.objectFit = "cover";
 
     gambar.style.objectPosition =
@@ -742,8 +699,7 @@ function aturTampilanFoto(gambar, sumber) {
     gambar.style.transform =
         `scale(${pengaturan.zoom || 1})`;
 
-    gambar.style.transformOrigin =
-        "center center";
+    gambar.style.transformOrigin = "center center";
 }
 
 
@@ -752,51 +708,34 @@ function aturTampilanFoto(gambar, sumber) {
 // ============================================
 
 function gantiFoto() {
-
     for (let i = 0; i < 4; i++) {
-
-        const gambar =
-            document.getElementById("foto" + (i + 1));
+        const gambar = document.getElementById("foto" + (i + 1));
 
         if (!gambar || kelompokFoto[i].length === 0) {
             continue;
         }
 
         const indeksBerikutnya =
-            (indeksFoto[i] + 1) %
-            kelompokFoto[i].length;
+            (indeksFoto[i] + 1) % kelompokFoto[i].length;
 
-        const sumberBaru =
-            kelompokFoto[i][indeksBerikutnya];
-
+        const sumberBaru = kelompokFoto[i][indeksBerikutnya];
         const fotoBaru = new Image();
 
         fotoBaru.onload = function () {
-
             gambar.style.opacity = "0";
 
             setTimeout(() => {
-
                 gambar.src = sumberBaru;
 
-                aturTampilanFoto(
-                    gambar,
-                    sumberBaru
-                );
+                aturTampilanFoto(gambar, sumberBaru);
 
                 gambar.style.opacity = "1";
-
                 indeksFoto[i] = indeksBerikutnya;
-
             }, 300);
         };
 
         fotoBaru.onerror = function () {
-
-            console.error(
-                "Foto gagal dimuat:",
-                sumberBaru
-            );
+            console.error("Foto gagal dimuat:", sumberBaru);
         };
 
         fotoBaru.src = sumberBaru;
@@ -811,36 +750,24 @@ function gantiFoto() {
 let slideshowSudahAktif = false;
 
 function aktifkanSlideshow() {
-
     if (slideshowSudahAktif) return;
 
     slideshowSudahAktif = true;
 
     for (let i = 0; i < 4; i++) {
-
-        const gambar =
-            document.getElementById("foto" + (i + 1));
+        const gambar = document.getElementById("foto" + (i + 1));
 
         if (!gambar) {
-
             console.error(
-                "Elemen foto" + (i + 1) +
-                " tidak ditemukan!"
+                "Elemen foto" + (i + 1) + " tidak ditemukan!"
             );
-
             continue;
         }
 
-        const sumberAwal =
-            gambar.getAttribute("src");
+        const sumberAwal = gambar.getAttribute("src");
 
-        aturTampilanFoto(
-            gambar,
-            sumberAwal
-        );
-
-        gambar.style.transition =
-            "opacity 0.5s ease";
+        aturTampilanFoto(gambar, sumberAwal);
+        gambar.style.transition = "opacity 0.5s ease";
     }
 
     // GANTI FOTO SETIAP 4 DETIK
@@ -849,11 +776,10 @@ function aktifkanSlideshow() {
 
 
 // ============================================
-// 15. ANIMASI SELURUH WEBSITE SAAT SCROLL
+// 15. SCROLL REVEAL
 // ============================================
 
 function aktifkanAnimasiScroll() {
-
     const elemenAnimasi = document.querySelectorAll(`
         .hero,
         .tentang-header,
@@ -870,7 +796,6 @@ function aktifkanAnimasiScroll() {
     `);
 
     if (!("IntersectionObserver" in window)) {
-
         elemenAnimasi.forEach(element => {
             element.classList.add("show");
         });
@@ -879,29 +804,21 @@ function aktifkanAnimasiScroll() {
     }
 
     const observer = new IntersectionObserver(
-        (entries) => {
-
+        (entries, observer) => {
             entries.forEach(entry => {
-
                 if (entry.isIntersecting) {
-
                     entry.target.classList.add("show");
-
-                } else {
-
-                    entry.target.classList.remove("show");
+                    observer.unobserve(entry.target);
                 }
             });
-
         },
         {
-            threshold: 0.12,
-            rootMargin: "0px 0px -30px 0px"
+            threshold: 0.10,
+            rootMargin: "0px 0px -40px 0px"
         }
     );
 
     elemenAnimasi.forEach((element, index) => {
-
         element.classList.add("scroll-reveal");
 
         if (
@@ -909,9 +826,8 @@ function aktifkanAnimasiScroll() {
             element.classList.contains("struktur-card") ||
             element.classList.contains("photo-box")
         ) {
-
             element.style.transitionDelay =
-                (index % 4) * 0.10 + "s";
+                (index % 4) * 0.08 + "s";
         }
 
         observer.observe(element);
@@ -924,7 +840,6 @@ function aktifkanAnimasiScroll() {
 // ============================================
 
 function jalankanWebsite() {
-
     aktifkanNavbar();
 
     buatDaftarAbsen();
@@ -937,8 +852,10 @@ function jalankanWebsite() {
     mulaiCatur();
 
     aktifkanSlideshow();
-
     aktifkanAnimasiScroll();
+
+    // COBA PUTAR MUSIK SAAT WEBSITE DIBUKA
+    cobaAutoplayMusik();
 }
 
 
@@ -947,13 +864,10 @@ function jalankanWebsite() {
 // ============================================
 
 if (document.readyState === "loading") {
-
     document.addEventListener(
         "DOMContentLoaded",
         jalankanWebsite
     );
-
 } else {
-
     jalankanWebsite();
 }
