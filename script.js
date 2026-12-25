@@ -212,6 +212,74 @@ $("resetCatur").onclick = () => {
 };
 
 
+// ===== TIC-TAC-TOE (2 pemain) =====
+document.head.insertAdjacentHTML("beforeend", `<style>
+.ttt-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 330px; margin: auto; }
+.ttt-board button { aspect-ratio: 1; font-size: 46px; font-weight: 800; background: #0F2246; border: 1px solid #1D4E89; border-radius: 14px; cursor: pointer; box-shadow: 0 8px 14px rgba(0,0,0,.35); }
+.ttt-board button.menang { background: #3B82F6; }
+</style>`);
+
+$("catur").insertAdjacentHTML("afterend", `
+<section class="section" id="tictactoe">
+    <div class="section-title">
+        <span>MINI GAME</span>
+        <h2>Tic-Tac-Toe</h2>
+        <p>Buat tiga tanda sejajar untuk menang</p>
+    </div>
+    <div class="chess-container">
+        <div class="chess-status" id="tttStatus"></div>
+        <div class="ttt-board" id="tttBoard"></div>
+        <button type="button" class="chess-reset" id="resetTtt">Ulangi Permainan</button>
+    </div>
+</section>`);
+
+const garis = [[0,1,2], [3,4,5], [6,7,8], [0,3,6], [1,4,7], [2,5,8], [0,4,8], [2,4,6]];
+let giliran = "X", selesai = false;
+
+const petak = Array.from({ length: 9 }, (_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", "Kotak " + (i + 1));
+    b.onclick = () => isiPetak(b);
+    $("tttBoard").appendChild(b);
+    return b;
+});
+
+function isiPetak(b) {
+    if (selesai || b.textContent) return;
+    b.textContent = giliran;
+    b.style.color = giliran === "X" ? "#7DD3FC" : "#FDE68A";
+    b.removeAttribute("aria-label");
+
+    const menang = garis.find(g => g.every(i => petak[i].textContent === giliran));
+    if (menang) {
+        selesai = true;
+        menang.forEach(i => petak[i].classList.add("menang"));
+        $("tttStatus").textContent = "Pemain " + giliran + " menang!";
+    } else if (petak.every(p => p.textContent)) {
+        selesai = true;
+        $("tttStatus").textContent = "Seri!";
+    } else {
+        giliran = giliran === "X" ? "O" : "X";
+        $("tttStatus").textContent = "Giliran " + giliran;
+    }
+}
+
+function mulaiTtt() {
+    giliran = "X";
+    selesai = false;
+    petak.forEach((p, i) => {
+        p.textContent = "";
+        p.className = "";
+        p.setAttribute("aria-label", "Kotak " + (i + 1));
+    });
+    $("tttStatus").textContent = "Giliran X";
+}
+
+$("resetTtt").onclick = mulaiTtt;
+mulaiTtt();
+
+
 // ===== MUSIK =====
 const musik = $("musikWebsite");
 const tombol = $("tombolMusik");
