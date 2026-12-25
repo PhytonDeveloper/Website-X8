@@ -21,21 +21,26 @@ body::before {
 /* NAVBAR */
 .navbar {
     width: calc(100% - 60px); max-width: 1500px; margin: 22px auto; padding: 18px 28px;
-    display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
     background: linear-gradient(120deg, #050F24, #0C2246);
     border: 1px solid rgba(125,211,252,.2); border-radius: 15px;
     box-shadow: 0 12px 28px rgba(0,0,0,.45);
     position: sticky; top: 0; z-index: 1000;
 }
-.brand { display: flex; align-items: center; gap: 10px; }
+.brand { position: relative; }
 .logo {
-    color: #F2F3F0; font-size: 20px; font-weight: 800; letter-spacing: 1px; white-space: nowrap;
+    color: #F2F3F0; font-size: 32px; font-weight: 800; letter-spacing: 1px; white-space: nowrap; text-align: center;
     text-shadow: 0 0 5px #fff, 0 0 10px #7DD3FC, 0 0 20px #3B82F6, 0 0 30px #2563EB;
 }
-#tombolMusik { width: 40px; height: 40px; background: none; border: 0; font-size: 22px; cursor: pointer; }
+#tombolMusik { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 6px; width: 28px; height: 28px; background: none; border: 0; font-size: 16px; cursor: pointer; }
 .nav-menu { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; list-style: none; }
 .nav-menu a { color: #DCE3E7; text-decoration: none; font-size: 13px; font-weight: 700; transition: .3s; }
 .nav-menu a:hover, .nav-menu a.active { color: #fff; }
+
+/* NAVBAR DI LAPTOP: tulisan di kiri, menu di kanan */
+@media (min-width: 901px) {
+    .navbar { flex-direction: row; justify-content: space-between; }
+}
 
 /* FOTO UTAMA */
 .hero {
@@ -165,7 +170,6 @@ body::before {
 
 /* TABLET */
 @media (max-width: 900px) {
-    .navbar { flex-direction: column; gap: 18px; }
     .struktur-container { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .struktur-card.wali { grid-column: 1 / 3; }
     .struktur-card:nth-child(2), .struktur-card:nth-child(3) { grid-column: auto; }
@@ -175,7 +179,7 @@ body::before {
 /* HP */
 @media (max-width: 600px) {
     .navbar { width: calc(100% - 24px); padding: 14px 12px; gap: 12px; }
-    .logo { font-size: 18px; }
+    .logo { font-size: 26px; }
     .nav-menu { gap: 13px; }
     .nav-menu a { font-size: 11px; }
     .hero { width: calc(100% - 24px); height: 70vh; min-height: 350px; border-radius: 19px; background-attachment: scroll; }
