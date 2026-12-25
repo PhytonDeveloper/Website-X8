@@ -12,16 +12,12 @@
     --bg-main: #315F85;
     --bg-section: #3A6D94;
     --bg-section-alt: #416F91;
-
     --bg-card: #F2F3F0;
     --bg-card-hover: #E5EBE8;
-
     --blue-light: #D8E2E8;
     --blue-accent: #244B6B;
-
     --text-main: #17212B;
     --text-muted: #46515A;
-
     --border: #C2CDD3;
 }
 
@@ -49,7 +45,7 @@ input {
 
 
 /* =========================================
-   2. NAVBAR
+   2. NAVBAR + STICKY HEADER
 ========================================= */
 
 .navbar {
@@ -57,22 +53,17 @@ input {
     max-width: 1500px;
     margin: 22px auto;
     padding: 18px 28px;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-
-    background: linear-gradient(
-        120deg,
-        #244B6B,
-        #1E3F5A
-    );
-
+    background: linear-gradient(120deg, #244B6B, #1E3F5A);
     border: 1px solid rgba(255,255,255,.25);
     border-radius: 15px;
-
     box-shadow: 0 8px 25px rgba(5, 25, 50, .15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .logo {
@@ -81,7 +72,6 @@ input {
     font-weight: 800;
     letter-spacing: 1px;
     white-space: nowrap;
-
     text-shadow:
         0 0 5px #ffffff,
         0 0 10px #afa8ff,
@@ -119,30 +109,23 @@ input {
 .hero {
     width: calc(100% - 60px);
     max-width: 1500px;
-
     height: 85vh;
     min-height: 430px;
     max-height: 850px;
-
     margin: 28px auto 45px;
-
     position: relative;
     overflow: hidden;
-
     border-radius: 25px;
-
     background-image: url("foto.jpg");
     background-size: cover;
     background-position: center 60%;
     background-repeat: no-repeat;
-
     background-attachment: fixed;
 }
 
 .overlay {
     position: absolute;
     inset: 0;
-
     background: linear-gradient(
         120deg,
         rgba(12, 35, 55, .70),
@@ -155,12 +138,10 @@ input {
     position: absolute;
     inset: 0;
     z-index: 1;
-
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
     text-align: center;
     padding: 25px;
 }
@@ -183,7 +164,6 @@ input {
 .hero-content h1 span {
     display: block;
     color: #ffffff;
-
     text-shadow:
         0 0 5px #ffffff,
         0 0 10px #b5a8ff,
@@ -234,15 +214,11 @@ input {
     width: 88%;
     max-width: 950px;
     height: 190px;
-
     margin: 0 auto 30px;
-
     position: relative;
     overflow: hidden;
-
     border: 2px solid #B9CAD6;
     border-radius: 17px;
-
     box-shadow: 0 8px 25px rgba(5, 25, 50, .15);
 }
 
@@ -259,7 +235,6 @@ input {
     position: absolute;
     inset: 0;
     pointer-events: none;
-
     background: linear-gradient(
         120deg,
         rgba(15, 45, 70, .08),
@@ -276,7 +251,6 @@ input {
     width: 100%;
     max-width: 900px;
     margin: auto;
-
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
@@ -285,13 +259,10 @@ input {
 .statistik-card {
     padding: 25px 12px;
     text-align: center;
-
     background: var(--bg-card);
     color: var(--text-main);
-
     border: 1px solid var(--border);
     border-radius: 15px;
-
     box-shadow: 0 6px 18px rgba(5, 25, 50, .12);
 }
 
@@ -332,7 +303,6 @@ input {
     width: 100%;
     max-width: 1100px;
     margin: auto;
-
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
@@ -342,13 +312,10 @@ input {
     min-width: 0;
     padding: 27px 15px;
     text-align: center;
-
     color: var(--text-main);
     background: var(--bg-card);
-
     border: 1px solid var(--border);
     border-radius: 17px;
-
     box-shadow: 0 8px 22px rgba(5, 25, 50, .12);
     transition: .3s;
 }
@@ -449,6 +416,13 @@ input {
     line-height: 1.7;
 }
 
+.class-quote {
+    display: block;
+    margin: 10px 0;
+    font-style: italic;
+    color: #ffffff;
+}
+
 
 /* =========================================
    9. ABSENSI KELAS 10-8
@@ -464,11 +438,9 @@ input {
     display: flex;
     align-items: center;
     gap: 12px;
-
     width: 100%;
     margin-bottom: 18px;
     padding: 13px 17px;
-
     background: #F2F3F0;
     border: 1px solid #C2CDD3;
     border-radius: 12px;
@@ -484,7 +456,6 @@ input {
     border: none;
     outline: none;
     background: transparent;
-
     color: #17212B;
     font-size: 14px;
 }
@@ -493,25 +464,18 @@ input {
     color: #7A8993;
 }
 
-
-/* DAFTAR SISWA */
-
 .absensi-container {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-
     width: 100%;
     max-height: 460px;
     padding: 13px;
-
     overflow-y: auto;
     overflow-x: hidden;
-
     background: #DCE3E5;
     border: 1px solid #C2CDD3;
     border-radius: 15px;
-
     scrollbar-width: thin;
     scrollbar-color: #7895A9 #E1E7E9;
 }
@@ -530,23 +494,17 @@ input {
     border-radius: 10px;
 }
 
-
-/* KARTU SISWA */
-
 .absen-card {
     display: flex;
     align-items: center;
     gap: 13px;
-
     position: relative;
     min-width: 0;
     min-height: 75px;
     padding: 13px;
-
     background: #F2F3F0;
     border: 1px solid #C2CDD3;
     border-radius: 13px;
-
     cursor: pointer;
     transition: .2s ease;
 }
@@ -563,15 +521,11 @@ input {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-
     width: 43px;
     height: 43px;
-
     background: #DCE3E5;
     color: #244B6B;
-
     border-radius: 11px;
-
     font-size: 13px;
     font-weight: 800;
 }
@@ -579,11 +533,9 @@ input {
 .absen-card .nama {
     flex: 1;
     min-width: 0;
-
     color: #17212B;
     font-size: 14px;
     font-weight: 650;
-
     overflow-wrap: anywhere;
 }
 
@@ -597,13 +549,9 @@ input {
     display: none;
 }
 
-
-/* TOTAL SISWA */
-
 .absensi-info {
     margin-top: 16px;
     text-align: center;
-
     color: #f9fcfe;
     font-size: 13px;
 }
@@ -617,13 +565,10 @@ input {
     width: 100%;
     margin-top: 22px;
     padding: 23px;
-
     background: #F2F3F0;
     border: 1px solid #C2CDD3;
     border-radius: 17px;
-
     box-shadow: 0 8px 25px rgba(5, 25, 50, .12);
-
     animation: detailMasuk .25s ease;
 }
 
@@ -632,7 +577,6 @@ input {
         opacity: 0;
         transform: translateY(10px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -644,17 +588,14 @@ input {
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-
     padding-bottom: 18px;
     margin-bottom: 20px;
-
     border-bottom: 1px solid #C2CDD3;
 }
 
 .detail-header span {
     display: block;
     color: #52738B;
-
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -662,7 +603,6 @@ input {
 
 .detail-header h3 {
     margin-top: 6px;
-
     color: #17212B;
     font-size: 21px;
 }
@@ -672,19 +612,14 @@ input {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-
     width: 42px;
     height: 42px;
-
     background: #244B6B;
     color: #FFFFFF;
-
     border: none;
     border-radius: 11px;
-
     font-size: 24px;
     font-weight: 500;
-
     cursor: pointer;
     transition: .2s ease;
 }
@@ -709,14 +644,11 @@ input {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-
     width: 85px;
     height: 85px;
-
     background: #DCE3E5;
     border: 1px solid #C2CDD3;
     border-radius: 16px;
-
     color: #244B6B;
     font-size: 28px;
     font-weight: 800;
@@ -728,8 +660,7 @@ input {
 }
 
 .detail-informasi p {
-    margin: 5px 0 5px;
-
+    margin: 5px 0;
     color: #687985;
     font-size: 12px;
     font-weight: 600;
@@ -737,27 +668,21 @@ input {
 
 .detail-informasi h4 {
     margin-bottom: 15px;
-
     color: #17212B;
     font-size: 15px;
     font-weight: 700;
-
     overflow-wrap: anywhere;
 }
 
 .status-siswa {
     display: inline-flex;
     align-items: center;
-
     margin-top: 2px;
     padding: 9px 14px;
-
     background: #DCE3E5;
     color: #244B6B;
-
     border: 1px solid #C2CDD3;
     border-radius: 9px;
-
     font-size: 12px;
     font-weight: 700;
 }
@@ -771,7 +696,6 @@ input {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
-
     width: 100%;
     max-width: 1150px;
     margin: auto;
@@ -782,7 +706,6 @@ input {
     height: 230px;
     position: relative;
     overflow: hidden;
-
     border: 3px solid #ffffff;
     border-radius: 18px;
     box-sizing: border-box;
@@ -819,11 +742,6 @@ input {
     font-style: italic;
 }
 
-.class-quote {
-    font-style: italic;
-    color: #ffffff;
-}
-
 
 /* =========================================
    12. JADWAL MATA PELAJARAN
@@ -834,7 +752,6 @@ input {
     max-width: 1150px;
     margin: auto;
     overflow-x: auto;
-
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 14px;
@@ -885,6 +802,13 @@ input {
     background: #f2f3f0;
     border: 1px solid #c2cdd3;
     border-radius: 18px;
+}
+
+.chess-status {
+    margin-bottom: 15px;
+    color: #244B6B;
+    font-weight: 700;
+    text-align: center;
 }
 
 .chess-board {
@@ -961,31 +885,36 @@ input {
     z-index: 2;
 }
 
-.chess-reset,
-#catur button[onclick="resetCatur()"] {
+.reset-button,
+.chess-reset {
     display: block;
     width: 220px;
+    max-width: 100%;
     margin: 22px auto 0;
     padding: 13px 20px;
-
     background: #244B6B;
     color: #FFFFFF;
-
     border: none;
     border-radius: 10px;
-
     font-size: 16px;
     font-weight: 600;
-
     cursor: pointer;
     text-align: center;
     transition: 0.2s ease;
 }
 
-.chess-reset:hover,
-#catur button[onclick="resetCatur()"]:hover {
+.reset-button:hover,
+.chess-reset:hover {
     background: #1E3F5A;
     transform: translateY(-2px);
+}
+
+.chess-info {
+    margin-top: 15px;
+    color: #46515A;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
 }
 
 
@@ -996,10 +925,8 @@ input {
 .footer {
     padding: 50px 20px;
     text-align: center;
-
     background: #1E3F5A;
     color: #F2F3F0;
-
     border-top: 1px solid #47718F;
 }
 
@@ -1021,7 +948,6 @@ input {
 ========================================= */
 
 @media (min-width: 1200px) {
-
     .navbar,
     .hero {
         width: calc(100% - 100px);
@@ -1047,7 +973,6 @@ input {
 ========================================= */
 
 @media (max-width: 900px) {
-
     .navbar {
         flex-direction: column;
         gap: 18px;
@@ -1081,7 +1006,6 @@ input {
 ========================================= */
 
 @media (max-width: 600px) {
-
     .navbar {
         width: calc(100% - 24px);
         padding: 16px 12px;
@@ -1105,7 +1029,6 @@ input {
         height: 70vh;
         min-height: 350px;
         border-radius: 19px;
-
         background-attachment: scroll;
     }
 
@@ -1281,7 +1204,6 @@ input {
 ========================================= */
 
 @media (max-width: 360px) {
-
     .nav-menu {
         gap: 9px;
     }
@@ -1301,20 +1223,19 @@ input {
 
 
 /* =========================================
-   19. FLOATING MUSIC BUTTON
+   19. IKON MUSIK MINIMALIS
+   IKON SAJA - TANPA BULATAN
 ========================================= */
 
 #tombolMusik {
     position: fixed !important;
-
     top: 20px !important;
     left: 20px !important;
-
     right: auto !important;
     bottom: auto !important;
 
-    width: 32px !important;
-    height: 32px !important;
+    width: auto !important;
+    height: auto !important;
 
     display: flex !important;
     align-items: center !important;
@@ -1323,59 +1244,66 @@ input {
     padding: 0 !important;
     margin: 0 !important;
 
-    background: #163e68 !important;
+    background: transparent !important;
     color: white !important;
 
-    border: 2px solid white !important;
-    border-radius: 50% !important;
+    border: none !important;
+    border-radius: 0 !important;
 
-    font-size: 14px !important;
-
+    font-size: 17px !important;
     cursor: pointer !important;
 
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    box-shadow: none !important;
+    outline: none !important;
 
     z-index: 2147483647 !important;
-
     visibility: visible !important;
     opacity: 1 !important;
+
+    transition: transform 0.2s ease;
 }
 
 #tombolMusik:hover {
-    background: #245b91 !important;
-    transform: scale(1.08);
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: scale(1.12);
 }
 
 #ikonMusik {
     display: block !important;
+    font-size: 17px !important;
+    line-height: 1 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
     visibility: visible !important;
     pointer-events: none;
 }
 
 @media (max-width: 600px) {
-
     #tombolMusik {
         top: 15px !important;
         left: 15px !important;
+        width: auto !important;
+        height: auto !important;
+    }
 
-        width: 48px !important;
-        height: 48px !important;
+    #ikonMusik {
+        font-size: 17px !important;
     }
 }
 
 
 /* =========================================
-   20. ANIMASI SELURUH WEBSITE SAAT SCROLL
+   20. SCROLL REVEAL
 ========================================= */
 
 .scroll-reveal {
     opacity: 0;
-    transform: translateY(55px);
-
+    transform: translateY(25px);
     transition:
-        opacity 0.8s ease,
-        transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
     will-change: opacity, transform;
 }
 
@@ -1384,22 +1312,15 @@ input {
     transform: translateY(0);
 }
 
-/* KARTU STRUKTUR SAAT HOVER */
-
 .struktur-card.scroll-reveal.show:hover {
     transform: translateY(-5px);
 }
-
-/* FOTO GALERI SAAT HOVER */
 
 .photo-box.scroll-reveal.show:hover img {
     transform: scale(1.05);
 }
 
-/* MENGURANGI ANIMASI JIKA DIMINTA PERANGKAT */
-
 @media (prefers-reduced-motion: reduce) {
-
     .scroll-reveal {
         opacity: 1;
         transform: none;
