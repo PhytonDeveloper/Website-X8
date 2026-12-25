@@ -3,251 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Official Website Kelas 10-8</title>
+    <title>Website Kelas X-8</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <div class="logo-area">
-            <div class="logo">WEBSITE X-8</div>
-            <button type="button" id="tombolMusik" onclick="toggleMusik()" aria-label="Nyalakan musik">
-                <span id="ikonMusik">🔇</span>
-            </button>
+<nav class="navbar">
+    <div class="brand">
+        <div class="logo">WEBSITE X-8</div>
+        <button type="button" id="tombolMusik" aria-label="Nyalakan musik">🔇</button>
+    </div>
+    <ul class="nav-menu">
+        <li><a href="#home" class="active">HOME</a></li>
+        <li><a href="#struktur">STRUKTUR</a></li>
+        <li><a href="#absensi">ABSEN</a></li>
+        <li><a href="#mapel">MAPEL</a></li>
+        <li><a href="#catur">GAME</a></li>
+    </ul>
+</nav>
+
+<section class="hero" id="home">
+    <div class="overlay"></div>
+    <div class="hero-content">
+        <span class="small-label">OFFICIAL WEBSITE</span>
+        <h1>WELCOME TO <span>X-8</span></h1>
+        <p>Jadikan setiap hari sebuah petualangan. Raih impian, ukir prestasi.</p>
+    </div>
+</section>
+
+<section class="tentang" id="tentang">
+    <div class="tentang-header">
+        <h2>OUR CLASS</h2>
+        <p>Keluarga besar kelas X-8</p>
+    </div>
+    <div class="foto-kelas-box"><img src="foto1.jpg" alt="Foto bersama kelas X-8"></div>
+    <div class="statistik-container">
+        <div class="statistik-card"><h3>16</h3><p>LAKI-LAKI</p></div>
+        <div class="statistik-card"><h3>20</h3><p>PEREMPUAN</p></div>
+        <div class="statistik-card"><h3>36</h3><p>TOTAL SISWA</p></div>
+    </div>
+</section>
+
+<section class="struktur" id="struktur">
+    <h2>STRUKTUR KELAS</h2>
+    <div class="struktur-container">
+        <div class="struktur-card wali">
+            <img src="buk ulfa.jpg" alt="Foto Wali Kelas" class="foto-wali">
+            <h3>WALI KELAS</h3><p>Ulfa syafrianisa</p>
         </div>
+        <div class="struktur-card"><div class="struktur-icon">♛</div><h3>KETUA KELAS</h3><p>Abdul raziq</p></div>
+        <div class="struktur-card"><div class="struktur-icon">♙</div><h3>WAKIL KETUA</h3><p>Muhammad raffa prasetya</p></div>
+        <div class="struktur-card"><div class="struktur-icon">✎</div><h3>SEKRETARIS</h3><p>Aura furi ayusha</p></div>
+        <div class="struktur-card"><div class="struktur-icon">▤</div><h3>WAKIL SEKRETARIS</h3><p>Auna khairiniswah</p></div>
+        <div class="struktur-card"><div class="struktur-icon">◈</div><h3>BENDAHARA</h3><p>Balqis bull ghaiturrizky ramadhani</p></div>
+        <div class="struktur-card"><div class="struktur-icon">◉</div><h3>WAKIL BENDAHARA</h3><p>Alfira khairunisa</p></div>
+    </div>
+</section>
 
-        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Buka menu">☰</button>
-
-        <ul class="nav-menu" id="navLinks">
-            <li><a href="#home" class="active">HOME</a></li>
-            <li><a href="#struktur">STRUKTUR</a></li>
-            <li><a href="#absensi">ABSEN</a></li>
-            <li><a href="#mapel">MAPEL</a></li>
-            <li><a href="#catur">GAME</a></li>
-        </ul>
-    </nav>
-
-    <!-- HERO / GAMBAR UTAMA -->
-    <header id="home" class="hero reveal">
-        <div class="hero-content">
-            <p class="hero-small">OFFICIAL WEBSITE</p>
-            <h1>WELCOME TO CLASS 10-8</h1>
-            <p>Tempat cerita, kebersamaan, dan kenangan kita dimulai.</p>
-            <a href="#tentang" class="hero-button">JELAJAHI KELAS</a>
+<section class="section" id="absensi">
+    <div class="section-title">
+        <span>STUDENT LIST</span>
+        <h2>Absensi Kelas</h2>
+        <p>Daftar siswa kelas 10-8</p>
+    </div>
+    <div class="absensi-wrapper">
+        <div class="search-box">
+            <span>⌕</span>
+            <input type="text" id="searchAbsen" placeholder="Cari nama siswa...">
         </div>
-    </header>
+        <div class="absensi-container" id="daftarAbsen"></div>
+        <p class="absensi-info">Total daftar absensi: 36 siswa</p>
+    </div>
+</section>
 
-    <main>
+<section class="section" id="galeri">
+    <div class="section-title">
+        <span>OUR MEMORIES</span>
+        <h2>Galeri Kenangan</h2>
+        <p class="class-quote">"Someday, we will leave this room, but the memories we made here will stay with us forever".</p>
+        <p>Kumpulan cerita dan kegiatan kelas 10-8</p>
+    </div>
+    <div class="gallery-grid">
+        <div class="photo-box"><img id="foto1" src="foto/foto (1).jpg" alt="Kenangan 1"></div>
+        <div class="photo-box"><img id="foto2" src="foto/foto (7).jpg" alt="Kenangan 2"></div>
+        <div class="photo-box"><img id="foto3" src="foto/foto (13).jpg" alt="Kenangan 3"></div>
+        <div class="photo-box"><img id="foto4" src="foto/foto (19).jpg" alt="Kenangan 4"></div>
+    </div>
+    <p class="gallery-info">Every picture has a story.</p>
+</section>
 
-        <!-- TENTANG KELAS -->
-        <section id="tentang" class="section reveal">
-            <div class="section-heading">
-                <p class="section-subtitle">WHO WE ARE</p>
-                <h2>TENTANG KELAS 10-8</h2>
-            </div>
+<section class="section" id="mapel">
+    <div class="section-title">
+        <span>CLASS SCHEDULE</span>
+        <h2>Jadwal Mata Pelajaran</h2>
+        <p>Jadwal pelajaran kelas 10-8</p>
+    </div>
+    <div class="table-wrapper"><table class="jadwal-table" id="jadwal"></table></div>
+</section>
 
-            <div class="about-card">
-                <img src="foto/foto (1).jpg" alt="Foto kebersamaan kelas">
-                <div class="about-text">
-                    <h3>Our Class, Our Story</h3>
-                    <p>
-                        Kami adalah keluarga kelas 10-8 yang dipenuhi cerita,
-                        kebersamaan, perjuangan, dan kenangan.
-                    </p>
-                    <p class="class-quote">
-                        “Someday, we will leave this room, but the memories
-                        we made here will stay with us forever”
-                    </p>
-                </div>
-            </div>
-        </section>
+<section class="section" id="catur">
+    <div class="section-title">
+        <span>CLASS ENTERTAINMENT</span>
+        <h2>Game Catur</h2>
+        <p>Main catur bersama teman sekelas</p>
+    </div>
+    <div class="chess-container">
+        <div class="chess-status" id="chessStatus">Giliran Putih</div>
+        <div class="chess-board" id="chessBoard"></div>
+        <button type="button" class="chess-reset" id="resetCatur">Ulangi Permainan</button>
+        <p class="chess-info">Pilih bidak, kemudian pilih kotak tujuan. Dimainkan dua orang bergantian.</p>
+    </div>
+</section>
 
-        <!-- STATISTIK -->
-        <section class="section section-alt reveal">
-            <div class="section-heading">
-                <p class="section-subtitle">OUR NUMBERS</p>
-                <h2>STATISTIK KELAS</h2>
-            </div>
+<footer class="footer">
+    <h2>CLASS 10-8</h2>
+    <p>Official Website of Class 10-8</p>
+    <p>Developer by Abdul mujib</p>
+    <p>© <span id="tahun"></span> Kelas 10-8. All Rights Reserved.</p>
+</footer>
 
-            <div class="stats-container">
-                <div class="stat-card">
-                    <h3>16</h3>
-                    <p>Laki-laki</p>
-                </div>
-                <div class="stat-card">
-                    <h3>20</h3>
-                    <p>Perempuan</p>
-                </div>
-                <div class="stat-card">
-                    <h3>36</h3>
-                    <p>Total Siswa</p>
-                </div>
-            </div>
-        </section>
+<audio id="musikWebsite" loop preload="auto">
+    <source src="assets/lagu.mp3" type="audio/mpeg">
+    <source src="assets/lagu.mpeg" type="audio/mpeg">
+</audio>
 
-        <!-- STRUKTUR KELAS -->
-        <section id="struktur" class="section reveal">
-            <div class="section-heading">
-                <p class="section-subtitle">OUR TEAM</p>
-                <h2>STRUKTUR KELAS</h2>
-            </div>
-
-            <div class="struktur-container">
-                <article class="struktur-card wali-card">
-                    <img src="foto/foto (7).jpg" alt="Wali kelas">
-                    <h3>Wali Kelas</h3>
-                    <p>Nama Wali Kelas</p>
-                </article>
-
-                <div class="struktur-grid">
-                    <article class="struktur-card">
-                        <img src="foto/foto (13).jpg" alt="Ketua kelas">
-                        <h3>Ketua Kelas</h3>
-                        <p>Nama Ketua</p>
-                    </article>
-
-                    <article class="struktur-card">
-                        <img src="foto/foto (19).jpg" alt="Wakil ketua">
-                        <h3>Wakil Ketua</h3>
-                        <p>Nama Wakil</p>
-                    </article>
-
-                    <article class="struktur-card">
-                        <div class="struktur-placeholder">S</div>
-                        <h3>Sekretaris</h3>
-                        <p>Nama Sekretaris</p>
-                    </article>
-
-                    <article class="struktur-card">
-                        <div class="struktur-placeholder">B</div>
-                        <h3>Bendahara</h3>
-                        <p>Nama Bendahara</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- ABSENSI -->
-        <section id="absensi" class="section section-alt reveal">
-            <div class="section-heading">
-                <p class="section-subtitle">CLASS MEMBERS</p>
-                <h2>ABSENSI SISWA</h2>
-            </div>
-
-            <input
-                type="text"
-                id="searchAbsen"
-                class="search-absen"
-                placeholder="Cari nama siswa..."
-                autocomplete="off"
-            >
-
-            <div id="daftarAbsen" class="absensi-grid">
-                <button class="absen-card" type="button" data-nomor="1" data-nama="Siswa 1" data-asal="Asal sekolah">
-                    <span class="nomor">01</span><span class="nama">Siswa 1</span>
-                </button>
-                <button class="absen-card" type="button" data-nomor="2" data-nama="Siswa 2" data-asal="Asal sekolah">
-                    <span class="nomor">02</span><span class="nama">Siswa 2</span>
-                </button>
-                <button class="absen-card" type="button" data-nomor="3" data-nama="Siswa 3" data-asal="Asal sekolah">
-                    <span class="nomor">03</span><span class="nama">Siswa 3</span>
-                </button>
-                <button class="absen-card" type="button" data-nomor="4" data-nama="Siswa 4" data-asal="Asal sekolah">
-                    <span class="nomor">04</span><span class="nama">Siswa 4</span>
-                </button>
-                <button class="absen-card" type="button" data-nomor="5" data-nama="Siswa 5" data-asal="Asal sekolah">
-                    <span class="nomor">05</span><span class="nama">Siswa 5</span>
-                </button>
-                <button class="absen-card" type="button" data-nomor="6" data-nama="Siswa 6" data-asal="Asal sekolah">
-                    <span class="nomor">06</span><span class="nama">Siswa 6</span>
-                </button>
-                <button class="absen-card" type="button" data-nomor="7" data-nama="Siswa 7" data-asal="Asal sekolah">
-                    <span class="nomor">07</span><span class="nama">Siswa 7</span>
-                </button>
-                <button class="absen-card" type="button" data-nomor="8" data-nama="Siswa 8" data-asal="Asal sekolah">
-                    <span class="nomor">08</span><span class="nama">Siswa 8</span>
-                </button>
-                <button class="absen-card" type="button" data-nomor="9" data-nama="Siswa 9" data-asal="Asal sekolah">
-                    <span class="nomor">09</span><span class="nama">Siswa 9</span>
-                </button>
-                <button class="absen-card" type="button" data-nomor="10" data-nama="Siswa 10" data-asal="Asal sekolah">
-                    <span class="nomor">10</span><span class="nama">Siswa 10</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- GALERI -->
-        <section id="galeri" class="section reveal">
-            <div class="section-heading">
-                <p class="section-subtitle">OUR MEMORIES</p>
-                <h2>GALERI KENANGAN</h2>
-            </div>
-
-            <div class="gallery-grid">
-                <div class="photo-box"><img id="foto1" src="foto/foto (1).jpg" alt="Galeri foto 1"></div>
-                <div class="photo-box"><img id="foto2" src="foto/foto (7).jpg" alt="Galeri foto 2"></div>
-                <div class="photo-box"><img id="foto3" src="foto/foto (13).jpg" alt="Galeri foto 3"></div>
-                <div class="photo-box"><img id="foto4" src="foto/foto (19).jpg" alt="Galeri foto 4"></div>
-            </div>
-        </section>
-
-        <!-- JADWAL MAPEL -->
-        <section id="mapel" class="section section-alt reveal">
-            <div class="section-heading">
-                <p class="section-subtitle">OUR LESSONS</p>
-                <h2>JADWAL MATA PELAJARAN</h2>
-            </div>
-
-            <div class="table-wrapper">
-                <table class="jadwal-table">
-                    <thead>
-                        <tr>
-                            <th>Hari</th>
-                            <th>Jam 1</th><th>Jam 2</th><th>Jam 3</th><th>Jam 4</th><th>Jam 5</th>
-                            <th>Jam 6</th><th>Jam 7</th><th>Jam 8</th><th>Jam 9</th><th>Jam 10</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><th>Senin</th><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
-                        <tr><th>Selasa</th><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
-                        <tr><th>Rabu</th><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
-                        <tr><th>Kamis</th><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
-                        <tr><th>Jumat</th><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- CATUR -->
-        <section id="catur" class="section reveal">
-            <div class="section-heading">
-                <p class="section-subtitle">PLAY TOGETHER</p>
-                <h2>GAME CATUR</h2>
-            </div>
-
-            <div class="chess-container">
-                <p id="chessStatus">Memuat permainan catur...</p>
-                <div id="chessBoard" class="chess-board"></div>
-                <button id="resetChess" class="reset-button" type="button">Ulangi Permainan</button>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <h3>WEBSITE KELAS X-8</h3>
-        <p>Dibuat untuk menyimpan cerita dan kenangan kelas 10-8.</p>
-        <p class="copyright">© 2026 Kelas 10-8</p>
-    </footer>
-
-    <!-- AUDIO -->
-    <audio id="musikWebsite" loop preload="auto">
-        <source src="assets/lagu.mpeg" type="audio/mpeg">
-    </audio>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-    <script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
